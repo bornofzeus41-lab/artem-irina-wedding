@@ -1,29 +1,36 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><section class="hero" style="background-image: url('hero.jpg');">
+  <div class="hero-overlay">
+    <h1>Артём & Ирина</h1>
+    <p>Мы женимся!</p>
+    <p>30 · 04 · 2027</p>
+  </div>
+</section>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fbf7f2">
 <title>Артём и Ирина — Мы женимся!</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--paper:#fbf7f2;--ink:#594d48;--rose:#a77f83;--line:#e7d8d1;--sage:#d9dfd0}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Montserrat,Arial,sans-serif;text-align:center}
-.hero{min-height:94vh;padding:70px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(251,247,242,.70),rgba(251,247,242,.92)),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1800&auto=format&fit=crop') center/cover}
-.eyebrow{letter-spacing:4px;text-transform:uppercase;font-size:11px}h1,h2,.script{font-family:'Great Vibes',cursive;font-weight:400;color:var(--rose)}
-h1{font-size:clamp(64px,12vw,112px);margin:24px 0 8px}h2{font-size:clamp(42px,8vw,56px);margin:0 0 18px}.amp{font-family:Georgia,serif;font-size:.55em;color:#b89a91}
-.rule{width:58px;height:1px;background:#b99a91;margin:22px auto}.date{font-size:18px;letter-spacing:5px;margin:22px 0}.intro{max-width:570px;line-height:2;font-size:14px}
-.section{padding:76px 20px;max-width:850px;margin:auto}.section p{line-height:1.9;font-size:14px}
-.card{background:#fffdfa;padding:30px 24px;margin:20px auto;border:1px solid #f0e6df;border-radius:18px;max-width:590px;box-shadow:0 8px 30px rgba(100,70,65,.06)}
-.big-date{font-size:23px;letter-spacing:2px}.time{font-family:'Great Vibes',cursive;font-size:52px;color:var(--rose);margin:6px}
-.palette{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin:25px}.swatch{width:48px;height:48px;border-radius:50%;border:1px solid #0000000d}
-form{display:grid;gap:10px;text-align:left}label{font-size:12px;font-weight:600;margin-top:8px}
-input,select,textarea{width:100%;padding:14px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
-textarea{min-height:85px;resize:vertical}button,.contact-link{display:inline-block;background:var(--rose);color:white;border:0;border-radius:30px;padding:14px 23px;font:inherit;text-decoration:none;cursor:pointer;margin-top:12px}
-button:hover,.contact-link:hover{filter:brightness(.95)}.note{font-size:12px!important;color:#887b74}
-#result{display:none;margin-top:16px;padding:16px;background:#f7eee9;border-radius:10px;white-space:pre-wrap;font-size:13px;line-height:1.7}
-.photo-frame{max-width:680px;margin:22px auto;border-radius:20px;overflow:hidden;background:#eee5df;min-height:230px;display:grid;place-items:center;box-shadow:0 10px 35px #60464012}
+<style>.hero {
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+min-height: 100vh;
+position: relative;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+color: #fff;
+}
 
+/* Затемняющий слой, чтобы текст читался на фото /
+.hero-overlay {
+background: rgba(0, 0, 0, 0.45); / или градиент */
+padding: 2rem;
+border-radius: 12px;
+}
 .contact-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.contact-link{margin:8px 4px}
 footer{padding:48px 20px;background:#eee3dc;color:var(--rose)}footer h2{margin-bottom:5px}a{color:var(--rose)}
 .reveal{opacity:0;transform:translateY(25px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
