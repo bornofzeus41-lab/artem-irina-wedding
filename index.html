@@ -1,140 +1,75 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8f3ed">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf7f2">
 <title>Артём и Ирина — Мы женимся!</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#fbf7f2;--ink:#594d48;--rose:#a77f83;--line:#e7d8d1;--sage:#d9dfd0}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Montserrat,Arial,sans-serif;text-align:center}
-.hero{min-height:92vh;padding:70px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(180deg,rgba(251,247,242,.70),rgba(251,247,242,.90)),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1800&auto=format&fit=crop') center/cover}
-.eyebrow{letter-spacing:4px;text-transform:uppercase;font-size:11px}
-h1,h2,.script{font-family:'Great Vibes',cursive;font-weight:400;color:var(--rose)}
-h1{font-size:clamp(64px,12vw,112px);margin:24px 0 8px}
-h2{font-size:clamp(42px,8vw,56px);margin:0 0 18px}
-.amp{font-family:Georgia,serif;font-size:.55em;color:#b89a91}
-.rule{width:58px;height:1px;background:#b99a91;margin:22px auto}
-.date{font-size:18px;letter-spacing:5px;margin:22px 0}
-.intro{max-width:570px;line-height:2;font-size:14px}
-.section{padding:68px 20px;max-width:780px;margin:auto}
-.section p{line-height:1.9;font-size:14px}
-.card{background:#fffdfa;padding:30px 24px;margin:20px auto;border:1px solid #f0e6df;border-radius:18px;max-width:560px;box-shadow:0 8px 30px rgba(100,70,65,.06)}
-.big-date{font-size:23px;letter-spacing:2px}
-.time{font-family:'Great Vibes',cursive;font-size:52px;color:var(--rose);margin:6px}
-.palette{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin:25px}
-.swatch{width:48px;height:48px;border-radius:50%;border:1px solid #0000000d}
-form{display:grid;gap:10px;text-align:left}
-label{font-size:12px;font-weight:600;margin-top:8px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Montserrat,Arial,sans-serif;text-align:center}
+.hero{min-height:94vh;padding:70px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(251,247,242,.70),rgba(251,247,242,.92)),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1800&auto=format&fit=crop') center/cover}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;font-size:11px}h1,h2,.script{font-family:'Great Vibes',cursive;font-weight:400;color:var(--rose)}
+h1{font-size:clamp(64px,12vw,112px);margin:24px 0 8px}h2{font-size:clamp(42px,8vw,56px);margin:0 0 18px}.amp{font-family:Georgia,serif;font-size:.55em;color:#b89a91}
+.rule{width:58px;height:1px;background:#b99a91;margin:22px auto}.date{font-size:18px;letter-spacing:5px;margin:22px 0}.intro{max-width:570px;line-height:2;font-size:14px}
+.section{padding:76px 20px;max-width:850px;margin:auto}.section p{line-height:1.9;font-size:14px}
+.card{background:#fffdfa;padding:30px 24px;margin:20px auto;border:1px solid #f0e6df;border-radius:18px;max-width:590px;box-shadow:0 8px 30px rgba(100,70,65,.06)}
+.big-date{font-size:23px;letter-spacing:2px}.time{font-family:'Great Vibes',cursive;font-size:52px;color:var(--rose);margin:6px}
+.palette{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin:25px}.swatch{width:48px;height:48px;border-radius:50%;border:1px solid #0000000d}
+form{display:grid;gap:10px;text-align:left}label{font-size:12px;font-weight:600;margin-top:8px}
 input,select,textarea{width:100%;padding:14px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
-textarea{min-height:85px;resize:vertical}
-button{background:var(--rose);color:white;border:0;border-radius:30px;padding:15px 25px;font:inherit;cursor:pointer;margin-top:12px}
-button:hover{filter:brightness(.95)}
-.note{font-size:12px!important;color:#887b74}
+textarea{min-height:85px;resize:vertical}button,.contact-link{display:inline-block;background:var(--rose);color:white;border:0;border-radius:30px;padding:14px 23px;font:inherit;text-decoration:none;cursor:pointer;margin-top:12px}
+button:hover,.contact-link:hover{filter:brightness(.95)}.note{font-size:12px!important;color:#887b74}
 #result{display:none;margin-top:16px;padding:16px;background:#f7eee9;border-radius:10px;white-space:pre-wrap;font-size:13px;line-height:1.7}
-footer{padding:48px 20px;background:#eee3dc;color:var(--rose)}
-footer h2{margin-bottom:5px}
-a{color:var(--rose)}
-@media(max-width:480px){.hero{min-height:82vh}.section{padding:52px 18px}.card{padding:24px 17px}}
+.photo-frame{max-width:680px;margin:22px auto;border-radius:20px;overflow:hidden;background:#eee5df;min-height:230px;display:grid;place-items:center;box-shadow:0 10px 35px #60464012}
+.photo-frame img{width:100%;max-height:520px;object-fit:cover;display:block}.photo-placeholder{padding:42px 22px;color:#8b7770;font-size:13px;line-height:1.8}
+.contact-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.contact-link{margin:8px 4px}
+footer{padding:48px 20px;background:#eee3dc;color:var(--rose)}footer h2{margin-bottom:5px}a{color:var(--rose)}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
+.petal{position:fixed;top:-30px;z-index:5;pointer-events:none;color:#c99fa3;opacity:.65;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+@media(max-width:480px){.hero{min-height:84vh}.section{padding:55px 18px}.card{padding:24px 17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header class="hero">
-<div class="eyebrow">Приглашение на свадьбу</div>
-<h1>Артём <span class="amp">&</span> Ирина</h1>
-<div class="rule"></div>
-<h2>Мы женимся!</h2>
-<p class="intro">И будем счастливы разделить этот особенный день с вами.</p>
-<div class="date">30 · 04 · 2027</div>
+<div class="eyebrow">Приглашение на свадьбу</div><h1><span id="names">Артём <span class="amp">&</span> Ирина</span></h1>
+<div class="rule"></div><h2>Мы женимся!</h2><p class="intro">И будем счастливы разделить этот особенный день с вами.</p><div class="date" id="heroDate">30 · 04 · 2027</div>
 </header>
-
-<section class="section">
-<h2>Дорогие гости!</h2>
-<p>В нашей жизни начинается новая глава, и мы хотим открыть её вместе с самыми близкими людьми. Приглашаем вас разделить с нами радость нашего дня!</p>
-<div class="rule"></div>
-<p class="script" style="font-size:32px">Будем ждать вас!</p>
-</section>
-
-<section class="section">
-<h2>Когда?</h2>
-<div class="card">
-<div class="big-date">30 апреля 2027 года</div>
-<div class="rule"></div>
-<p>Начало торжества</p>
-<div class="time">14:00</div>
-</div>
-</section>
-
-<section class="section">
-<h2>Где?</h2>
-<div class="card">
-<p><strong>Петропавловск-Камчатский</strong></p>
-<p>Восточное шоссе, 7/6</p>
-<a href="https://yandex.ru/maps/?text=Петропавловск-Камчатский%2C%20Восточное%20шоссе%2C%207%2F6" target="_blank" rel="noopener">Открыть карту ↗</a>
-</div>
-</section>
-
-<section class="section">
-<h2>Дресс-код</h2>
-<p>Будем рады видеть вас в нарядах пастельных оттенков.</p>
-<div class="palette" aria-label="Палитра дресс-кода">
-<div class="swatch" style="background:#e8c9c4"></div>
-<div class="swatch" style="background:#eadcc9"></div>
-<div class="swatch" style="background:#d9dfd0"></div>
-<div class="swatch" style="background:#f4eee5"></div>
-<div class="swatch" style="background:#d9cbdc"></div>
-</div>
-<p>Пудровый · Молочный · Бежевый · Шалфейный · Нежно-розовый</p>
-</section>
-
-<section class="section">
-<h2>Анкета гостя</h2>
-<p>Пожалуйста, заполните анкету — это поможет нам подготовиться к празднику.</p>
-<div class="card">
-<form id="rsvp">
-<label for="guest">Ваше имя и фамилия</label>
-<input id="guest" name="Имя и фамилия" autocomplete="name" required placeholder="Например, Анна Иванова">
-<label for="attendance">Сможете ли вы присутствовать?</label>
-<select id="attendance" name="Присутствие" required>
-<option value="">Выберите ответ</option>
-<option>С радостью буду!</option>
-<option>К сожалению, не смогу</option>
-</select>
-<label for="food">Предпочтения по питанию</label>
-<select id="food" name="Питание">
-<option>Без предпочтений</option>
-<option>Вегетарианское питание</option>
-<option>Другое — укажу ниже</option>
-</select>
-<label for="allergy">Аллергии и ограничения в питании</label>
-<textarea id="allergy" name="Аллергии и ограничения" placeholder="Если нет — оставьте поле пустым"></textarea>
-<label for="wishes">Пожелания молодожёнам</label>
-<textarea id="wishes" name="Пожелания" placeholder="Ваши тёплые слова"></textarea>
-<button type="submit">Подготовить мой ответ</button>
-</form>
-<div id="result" aria-live="polite"></div>
-<p class="note">После заполнения анкеты появится готовый текст ответа, который можно скопировать и отправить молодожёнам. Автоматическую отправку ответов подключим отдельно.</p>
-</div>
-</section>
-
-<footer>
-<h2>С любовью, Артём и Ирина</h2>
-<p>30 апреля 2027</p>
-</footer>
+<section class="section reveal"><h2>Наша история</h2><p>В нашей жизни начинается новая глава, и мы хотим открыть её вместе с самыми близкими людьми. Приглашаем вас разделить с нами радость нашего дня!</p>
+<div class="photo-frame" id="coupleFrame"><div class="photo-placeholder">Здесь будет ваше совместное фото 💗<br>Добавьте фотографию по инструкции в файле README.</div></div>
+<p class="script" style="font-size:32px">Будем ждать вас!</p></section>
+<section class="section reveal"><h2>Когда?</h2><div class="card"><div class="big-date" id="fullDate">30 апреля 2027 года</div><div class="rule"></div><p>Начало торжества</p><div class="time" id="eventTime">14:00</div></div></section>
+<section class="section reveal"><h2>Где?</h2><div class="card"><p><strong id="city">Петропавловск-Камчатский</strong></p><p id="address">Восточное шоссе, 7/6</p><a id="mapLink" href="https://yandex.ru/maps/?text=Петропавловск-Камчатский%2C%20Восточное%20шоссе%2C%207%2F6" target="_blank" rel="noopener">Открыть карту ↗</a></div>
+<div class="photo-frame" id="venueFrame"><div class="photo-placeholder">Здесь будет фотография места проведения 📍<br>Добавьте фотографию по инструкции в файле README.</div></div></section>
+<section class="section reveal"><h2>Дресс-код</h2><p>Будем рады видеть вас в нарядах пастельных оттенков.</p><div class="palette"><div class="swatch" style="background:#e8c9c4"></div><div class="swatch" style="background:#eadcc9"></div><div class="swatch" style="background:#d9dfd0"></div><div class="swatch" style="background:#f4eee5"></div><div class="swatch" style="background:#d9cbdc"></div></div><p>Пудровый · Молочный · Бежевый · Шалфейный · Нежно-розовый</p></section>
+<section class="section reveal"><h2>Анкета гостя</h2><p>Пожалуйста, заполните анкету — это поможет нам подготовиться к празднику.</p><div class="card">
+<form id="rsvp"><label for="guest">Ваше имя и фамилия</label><input id="guest" name="Имя и фамилия" autocomplete="name" required placeholder="Например, Анна Иванова">
+<label for="attendance">Сможете ли вы присутствовать?</label><select id="attendance" name="Присутствие" required><option value="">Выберите ответ</option><option>С радостью буду!</option><option>К сожалению, не смогу</option></select>
+<label for="food">Предпочтения по питанию</label><select id="food" name="Питание"><option>Без предпочтений</option><option>Вегетарианское питание</option><option>Другое — укажу ниже</option></select>
+<label for="allergy">Аллергии и ограничения в питании</label><textarea id="allergy" name="Аллергии и ограничения" placeholder="Если нет — оставьте поле пустым"></textarea>
+<label for="wishes">Пожелания молодожёнам</label><textarea id="wishes" name="Пожелания" placeholder="Ваши тёплые слова"></textarea><button type="submit">Подготовить мой ответ</button></form>
+<div id="result" aria-live="polite"></div><p class="note">После заполнения анкеты скопируйте готовый ответ и отправьте его нам в Telegram. Анкета пока не отправляется автоматически.</p></div></section>
+<section class="section reveal"><h2>Связаться с нами</h2><p>Если у вас возникнут вопросы, будем рады помочь.</p><div class="contact-row"><a class="contact-link" id="phoneLink" href="tel:+79146261742">Позвонить: <span id="phoneText">8 914 626-17-42</span></a><a class="contact-link" id="telegramLink" href="https://t.me/BornOfZeus" target="_blank" rel="noopener">Написать в Telegram</a></div></section>
+<footer><h2>С любовью, <span id="footerNames">Артём и Ирина</span></h2><p id="footerDate">30 апреля 2027</p></footer>
+<script src="site-data.js"></script>
 <script>
-document.getElementById('rsvp').addEventListener('submit',function(e){
-e.preventDefault();
-const f=new FormData(this);
-const lines=['Анкета гостя','Имя: '+f.get('Имя и фамилия'),'Присутствие: '+f.get('Присутствие'),'Питание: '+f.get('Питание'),'Аллергии и ограничения: '+(f.get('Аллергии и ограничения')||'не указаны'),'Пожелания: '+(f.get('Пожелания')||'не указаны')];
-const box=document.getElementById('result');
-box.textContent=lines.join('\n')+'\n\nСкопируйте этот ответ и отправьте молодожёнам.';
-box.style.display='block';
-});
+(function(){
+const d=window.WEDDING_DATA||{};
+const set=(id,value)=>{if(value!==undefined&&value!==null&&value!==""){const el=document.getElementById(id);if(el)el.textContent=value;}};
+set('heroDate',d.heroDate);set('fullDate',d.fullDate);set('eventTime',d.time);set('city',d.city);set('address',d.address);set('footerDate',d.footerDate);set('phoneText',d.phoneDisplay);
+if(d.names){document.getElementById('names').innerHTML=d.names.replace('&','<span class="amp">&</span>');set('footerNames',d.names.replace('&','и'));}
+if(d.mapUrl)document.getElementById('mapLink').href=d.mapUrl;
+if(d.phoneLink)document.getElementById('phoneLink').href='tel:'+d.phoneLink;
+if(d.telegram){document.getElementById('telegramLink').href='https://t.me/'+d.telegram.replace('@','');}
+function photo(frameId,url,alt){if(!url)return;const frame=document.getElementById(frameId);frame.innerHTML='';const img=document.createElement('img');img.src=url;img.alt=alt;frame.appendChild(img);}
+photo('coupleFrame',d.couplePhoto,'Фото Артёма и Ирины');photo('venueFrame',d.venuePhoto,'Фото места проведения свадьбы');
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.getElementById('rsvp').addEventListener('submit',function(e){e.preventDefault();const f=new FormData(this);const lines=['Анкета гостя','Имя: '+f.get('Имя и фамилия'),'Присутствие: '+f.get('Присутствие'),'Питание: '+f.get('Питание'),'Аллергии и ограничения: '+(f.get('Аллергии и ограничения')||'не указаны'),'Пожелания: '+(f.get('Пожелания')||'не указаны')];const box=document.getElementById('result');box.textContent=lines.join('\n')+'\n\nСкопируйте ответ и отправьте его в Telegram.';box.style.display='block';});
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(()=>{const p=document.createElement('span');p.className='petal';p.textContent='✿';p.style.left=Math.random()*100+'vw';p.style.fontSize=(10+Math.random()*12)+'px';p.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),14000);},1100);}
+})();
 </script>
-</body>
-</html>
+</body></html>
