@@ -15,5 +15,10 @@ window.WEDDING_DATA = {
   phoneLink: "+79146261742",
   telegram: "@BornOfZeus",
   couplePhoto: "",
-  venuePhoto: ""
+  venuePhoto: "",
+  events: [
+    { time: "14:00", title: "ЗАГС", place: "Регистрация брака" },
+    { time: "15:00", title: "Фотосессия", place: "Фотографии на память" },
+    { time: "17:00", title: "Банкет", place: "Банкетный зал «Шаманка», Восточное шоссе, 7/6" }
+  ]
 };
