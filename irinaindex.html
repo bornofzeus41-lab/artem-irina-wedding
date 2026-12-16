@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Артём и Ирина — Мы женимся!</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f3ed;color:#594d48;font-family:Montserrat,sans-serif;text-align:center}
+.hero{min-height:100vh;padding:70px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(#f8f3eddd,#f8f3eddd),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1600') center/cover}
+.small{letter-spacing:5px;text-transform:uppercase;font-size:12px}
+h1{font-family:'Great Vibes',cursive;font-size:clamp(65px,12vw,110px);font-weight:400;margin:25px 0;color:#9c777b}
+h2{font-family:'Great Vibes',cursive;font-size:48px;font-weight:400;color:#9c777b}
+.date{font-size:20px;letter-spacing:5px;margin:20px}
+.section{padding:65px 20px;max-width:760px;margin:auto}
+.line{width:55px;height:1px;background:#b99a91;margin:25px auto}
+p{line-height:1.9;font-size:14px}
+.date-big{font-size:25px;letter-spacing:3px}
+.card{background:#fffaf6;padding:30px 22px;margin:20px auto;border-radius:18px;max-width:550px;box-shadow:0 5px 25px #9c777b18}
+.palette{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px}
+.color{width:48px;height:48px;border-radius:50%}
+input,select,textarea{width:100%;padding:14px;margin:9px 0;border:1px solid #e4d7d0;border-radius:8px;background:#fff;color:#594d48;font:inherit}
+button{background:#9c777b;color:white;border:0;border-radius:30px;padding:15px 35px;font:inherit;cursor:pointer;margin-top:12px}
+footer{padding:45px 20px;background:#eee3dc;color:#9c777b}
+a{color:#9c777b}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="small">Приглашение на свадьбу</div>
+<h1>Артём & Ирина</h1>
+<div class="line"></div>
+<h2>Мы женимся!</h2>
+<p>И будем счастливы разделить этот день с вами</p>
+<div class="date">30 · 04 · 2027</div>
+</header>
+
+<section class="section">
+<h2>Дорогие гости!</h2>
+<p>В нашей жизни начинается новая глава, и мы хотим открыть её вместе с самыми близкими людьми. Приглашаем вас разделить с нами радость нашего особенного дня!</p>
+</section>
+
+<section class="section">
+<h2>Когда?</h2>
+<div class="card">
+<div class="date-big">30 апреля 2027</div>
+<div class="line"></div>
+<p>Начало торжества</p>
+<h2>14:00</h2>
+</div>
+</section>
+
+<section class="section">
+<h2>Где?</h2>
+<div class="card">
+<p><strong>Петропавловск-Камчатский</strong></p>
+<p>Восточное шоссе, 7/6</p>
+<a href="https://yandex.ru/maps/?text=Петропавловск-Камчатский%20Восточное%20шоссе%207%2F6" target="_blank">Посмотреть на карте ↗</a>
+</div>
+</section>
+
+<section class="section">
+<h2>Дресс-код</h2>
+<p>Будем рады видеть вас в нарядах пастельных оттенков.</p>
+<div class="palette">
+<div class="color" style="background:#e8c9c4"></div>
+<div class="color" style="background:#eadcc9"></div>
+<div class="color" style="background:#d9dfd0"></div>
+<div class="color" style="background:#f4eee5"></div>
+<div class="color" style="background:#d9cbdc"></div>
+</div>
+<p>Пудровый · Молочный · Бежевый · Шалфейный · Нежно-розовый</p>
+</section>
+
+<section class="section">
+<h2>Анкета гостя</h2>
+<p>Пожалуйста, заполните анкету, чтобы мы могли подготовиться к вашему приходу.</p>
+<div class="card">
+<form action="https://formsubmit.co/" method="POST">
+<input type="text" name="Имя и фамилия" placeholder="Ваше имя и фамилия" required>
+<select name="Присутствие" required>
+<option value="">Сможете ли вы присутствовать?</option>
+<option>С радостью буду!</option>
+<option>К сожалению, не смогу</option>
+</select>
+<select name="Питание">
+<option value="">Предпочтения по питанию</option>
+<option>Без предпочтений</option>
+<option>Вегетарианское питание</option>
+<option>Другое</option>
+</select>
+<textarea name="Аллергии и ограничения" placeholder="Есть ли аллергии или ограничения?"></textarea>
+<textarea name="Пожелания" placeholder="Ваши пожелания молодожёнам"></textarea>
+<button type="submit">Отправить ответ</button>
+</form>
+</div>
+</section>
+
+<footer>
+<h2>С любовью, Артём и Ирина</h2>
+<p>30 апреля 2027</p>
+</footer>
+
+</body>
+</html>
