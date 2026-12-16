@@ -20,3 +20,4 @@ window.WEDDING_DATA = {
     { time: "17:00", title: "Банкет", place: "Банкетный зал «Шаманка», Восточное шоссе, 7/6" }
   ]
 };
+couplePhoto: "images/our-photo.jpg"
