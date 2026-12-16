@@ -41,7 +41,8 @@ footer{padding:48px 20px;background:#eee3dc;color:var(--rose)}footer h2{margin-b
 <section class="section reveal"><h2>Наша история</h2><p>В нашей жизни начинается новая глава, и мы хотим открыть её вместе с самыми близкими людьми. Приглашаем вас разделить с нами радость нашего дня!</p>
 <div class="photo-frame" id="coupleFrame"><div class="photo-placeholder">Здесь будет ваше совместное фото 💗<br>Добавьте фотографию по инструкции в файле README.</div></div>
 <p class="script" style="font-size:32px">Будем ждать вас!</p></section>
-<section class="section reveal"><h2>Когда?</h2><div class="card"><div class="big-date" id="fullDate">30 апреля 2027 года</div><div class="rule"></div><p>Начало торжества</p><div class="time" id="eventTime">14:00</div></div></section>
+<section class="section reveal"><h2>До нашей свадьбы</h2><div class="card"><div class="big-date" id="countdown" aria-live="polite">Загружаем обратный отсчёт…</div><p class="note">Осталось до 30 апреля 2027 года</p></div></section>
+<section class="section reveal"><h2>Программа дня</h2><p id="fullDate">30 апреля 2027 года</p><div class="card" id="schedule"></div></section>
 <section class="section reveal"><h2>Где?</h2><div class="card"><p><strong id="city">Петропавловск-Камчатский</strong></p><p id="address">Восточное шоссе, 7/6</p><a id="mapLink" href="https://yandex.ru/maps/?text=Петропавловск-Камчатский%2C%20Восточное%20шоссе%2C%207%2F6" target="_blank" rel="noopener">Открыть карту ↗</a></div>
 <div class="photo-frame" id="venueFrame"><div class="photo-placeholder">Здесь будет фотография места проведения 📍<br>Добавьте фотографию по инструкции в файле README.</div></div></section>
 <section class="section reveal"><h2>Дресс-код</h2><p>Будем рады видеть вас в нарядах пастельных оттенков.</p><div class="palette"><div class="swatch" style="background:#e8c9c4"></div><div class="swatch" style="background:#eadcc9"></div><div class="swatch" style="background:#d9dfd0"></div><div class="swatch" style="background:#f4eee5"></div><div class="swatch" style="background:#d9cbdc"></div></div><p>Пудровый · Молочный · Бежевый · Шалфейный · Нежно-розовый</p></section>
@@ -58,6 +59,14 @@ footer{padding:48px 20px;background:#eee3dc;color:var(--rose)}footer h2{margin-b
 <script>
 (function(){
 const d=window.WEDDING_DATA||{};
+const schedule=document.getElementById('schedule');
+(d.events||[
+ {time:'14:00',title:'ЗАГС',place:'Регистрация брака'},
+ {time:'15:00',title:'Фотосессия',place:'Фотографии на память'},
+ {time:'17:00',title:'Банкет',place:'Банкетный зал «Шаманка», Восточное шоссе, 7/6'}
+]).forEach(item=>{const row=document.createElement('div');row.style.cssText='padding:18px 8px;border-bottom:1px solid var(--line)';const tm=document.createElement('div');tm.className='time';tm.style.fontSize='40px';tm.textContent=item.time;const title=document.createElement('strong');title.textContent=item.title;const place=document.createElement('p');place.style.margin='8px 0 0';place.textContent=item.place;row.append(tm,title,place);schedule.appendChild(row);});
+function updateCountdown(){const target=new Date('2027-04-30T14:00:00+12:00').getTime();const diff=target-Date.now();const el=document.getElementById('countdown');if(diff<=0){el.textContent='Сегодня наша свадьба!';return;}const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),minutes=Math.floor(diff%3600000/60000),seconds=Math.floor(diff%60000/1000);el.textContent=days+' дней · '+hours+' часов · '+minutes+' минут · '+seconds+' секунд';}
+updateCountdown();setInterval(updateCountdown,1000);
 const set=(id,value)=>{if(value!==undefined&&value!==null&&value!==""){const el=document.getElementById(id);if(el)el.textContent=value;}};
 set('heroDate',d.heroDate);set('fullDate',d.fullDate);set('eventTime',d.time);set('city',d.city);set('address',d.address);set('footerDate',d.footerDate);set('phoneText',d.phoneDisplay);
 if(d.names){document.getElementById('names').innerHTML=d.names.replace('&','<span class="amp">&</span>');set('footerNames',d.names.replace('&','и'));}
