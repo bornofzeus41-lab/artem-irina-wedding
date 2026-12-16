@@ -89,7 +89,7 @@ a{color:#9c777b}
 <h2>Анкета гостя</h2>
 <p>Пожалуйста, заполните анкету, чтобы мы могли подготовиться к вашему приходу.</p>
 <div class="card">
-<form action="https://formsubmit.co/" method="POST">
+<form id="guestForm">
 <input type="text" name="Имя и фамилия" placeholder="Ваше имя и фамилия" required>
 <select name="Присутствие" required>
 <option value="">Сможете ли вы присутствовать?</option>
@@ -104,7 +104,8 @@ a{color:#9c777b}
 </select>
 <textarea name="Аллергии и ограничения" placeholder="Есть ли аллергии или ограничения?"></textarea>
 <textarea name="Пожелания" placeholder="Ваши пожелания молодожёнам"></textarea>
-<button type="submit">Отправить ответ</button>
+<button type="submit" id="submitGuest">Отправить ответ</button>
+<p id="formStatus" role="status" aria-live="polite"></p>
 </form>
 </div>
 </section>
@@ -117,6 +118,31 @@ a{color:#9c777b}
 <script>
 (function(){
  const output=document.getElementById('countdown');
+ const form=document.getElementById('guestForm');
+ const status=document.getElementById('formStatus');
+ const submitButton=document.getElementById('submitGuest');
+ const SHEETS_WEB_APP_URL='ВСТАВЬТЕ_СЮДА_URL_ВЕБ_ПРИЛОЖЕНИЯ_GOOGLE_APPS_SCRIPT';
+ form.addEventListener('submit', async function(event){
+  event.preventDefault();
+  if(!SHEETS_WEB_APP_URL.startsWith('https://script.google.com/macros/s/')){
+   status.textContent='Анкета пока не подключена. Скоро мы всё настроим!';
+   return;
+  }
+  submitButton.disabled=true;
+  submitButton.textContent='Отправляем…';
+  status.textContent='Пожалуйста, подождите…';
+  try{
+   await fetch(SHEETS_WEB_APP_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(form))});
+   form.reset();
+   status.textContent='Спасибо! Ваш ответ отправлен молодожёнам.';
+  }catch(error){
+   status.textContent='Не удалось отправить ответ. Попробуйте ещё раз.';
+  }finally{
+   submitButton.disabled=false;
+   submitButton.textContent='Отправить ответ';
+  }
+ });
+
  function tick(){
   const target=new Date('2027-04-30T14:00:00+12:00').getTime();
   const remaining=target-Date.now();
